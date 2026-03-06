@@ -1,25 +1,22 @@
-name: API Smoke Tests
-
+name: Pruebas de Humo API
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [ "main" ]
 
 jobs:
-  smoke-tests:
+  smoke-test:
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Checkout code
+      - name: Clonar repositorio
         uses: actions/checkout@v4
-        
-      - name: Install Node.js
+
+      - name: Instalar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-          
-      - name: Install Newman
+
+      - name: Instalar Newman
         run: npm install -g newman
-        
-      - name: Run Smoke Tests
+
+      - name: Ejecutar pruebas de humo
         run: newman run pruebas_humo_api.json
